@@ -1,0 +1,336 @@
+import React, { useState } from 'react';
+import { 
+  Brain, 
+  Zap, 
+  Clock, 
+  TrendingUp, 
+  CheckCircle, 
+  ArrowRight, 
+  PlayCircle, 
+  Users, 
+  BarChart,
+  Bot,
+  Layers
+} from 'lucide-react';
+
+const FlowAIWebsite = () => {
+  const [assessmentStep, setAssessmentStep] = useState(0);
+  const [answers, setAnswers] = useState({});
+
+  const assessmentQuestions = [
+    {
+      question: "貴公司目前最耗時的內部工作環節是？",
+      options: [
+        { label: "行政庶務與資料建檔", value: "admin" },
+        { label: "行銷圖文與影音製作", value: "marketing" },
+        { label: "員工培訓與內部教材", value: "training" },
+        { label: "報表統整與數據分析", value: "data" }
+      ]
+    },
+    {
+      question: "目前公司內部使用 AI 工具（如 ChatGPT 等）的狀況是？",
+      options: [
+        { label: "有買帳號，但多數員工不知道怎麼應用在日常工作", value: "low_usage" },
+        { label: "完全沒用過，擔心資安或學習門檻太高", value: "no_usage" },
+        { label: "少數人會用，但沒有建立標準化流程 (SOP)", value: "no_sop" }
+      ]
+    },
+    {
+      question: "如果能釋放 50% 的工作時間，您最希望團隊把精力放在？",
+      options: [
+        { label: "開發新客戶與提升業績", value: "sales" },
+        { label: "提升服務品質與客戶滿意度", value: "service" },
+        { label: "研發新產品或優化既有服務", value: "rd" }
+      ]
+    }
+  ];
+
+  const handleAnswer = (value) => {
+    setAnswers({ ...answers, [assessmentStep]: value });
+    if (assessmentStep < assessmentQuestions.length) {
+      setAssessmentStep(assessmentStep + 1);
+    }
+  };
+
+  const resetAssessment = () => {
+    setAssessmentStep(0);
+    setAnswers({});
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+      {/* 導覽列 */}
+      <nav className="fixed w-full bg-white/90 backdrop-blur-md z-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16 items-center">
+            <div className="flex items-center space-x-2">
+              <Bot className="h-8 w-8 text-blue-600" />
+              <span className="font-bold text-2xl tracking-tight text-slate-900">智動流 <span className="text-blue-600">FlowAI</span></span>
+            </div>
+            <div className="hidden md:flex space-x-8">
+              <a href="#features" className="text-slate-600 hover:text-blue-600 font-medium">解決痛點</a>
+              <a href="#services" className="text-slate-600 hover:text-blue-600 font-medium">核心服務</a>
+              <a href="#assessment" className="text-slate-600 hover:text-blue-600 font-medium">免費健檢</a>
+            </div>
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full font-medium transition-colors">
+              預約諮詢
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero 區塊 */}
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="text-center max-w-4xl mx-auto">
+          <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full mb-6 text-sm font-semibold border border-blue-100">
+            <Zap className="h-4 w-4" />
+            <span>首創企業級 AI 工作流建置服務</span>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+            工具買了不會用？<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+              讓我們為您打造專屬 AI 工作流
+            </span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+            我們是您的「AI 工作流架構師」。不只推薦工具，更協助企業盤點流程、建置自動化 SOP，並提供員工賦能培訓，讓 AI 真正成為企業的生產力引擎。
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#assessment" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-blue-200 transition-all flex items-center justify-center">
+              開始 AI 效能健檢 <ArrowRight className="ml-2 h-5 w-5" />
+            </a>
+            <button className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center">
+              了解企業導入方案
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 痛點區塊 */}
+      <section id="features" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">企業導入 AI 的三大真實困境</h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">買了 ChatGPT 企業版，然後呢？多數企業面臨的不是技術問題，而是「應用斷層」。</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-lg transition-shadow">
+              <div className="bg-red-100 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                <Clock className="h-7 w-7 text-red-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">員工沒時間摸索</h3>
+              <p className="text-slate-600">日常工作已經滿載，要求員工自行研究 AI 工具並應用到工作上，往往淪為空談，最後工具被閒置。</p>
+            </div>
+            <div className="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-lg transition-shadow">
+              <div className="bg-orange-100 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                <Layers className="h-7 w-7 text-orange-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">缺乏標準化流程 (SOP)</h3>
+              <p className="text-slate-600">少數人會寫提示詞 (Prompt)，但無法複製給全團隊。品質不穩定，且無法與現有工作流程無縫接軌。</p>
+            </div>
+            <div className="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-lg transition-shadow">
+              <div className="bg-purple-100 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                <Brain className="h-7 w-7 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold mb-3">不知從何優化起</h3>
+              <p className="text-slate-600">老闆知道 AI 很好，但不知道「公司哪個環節最適合導入 AI」，擔心投資錯誤的工具或引發資安風險。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 核心服務區塊 */}
+      <section id="services" className="py-20 bg-slate-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold mb-4">智動流的三大核心賦能服務</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">我們不只給工具，我們給的是「即戰力」的工作流。</p>
+          </div>
+          
+          <div className="space-y-12">
+            {/* 服務 1 */}
+            <div className="flex flex-col md:flex-row items-center gap-10 bg-slate-800 p-8 md:p-12 rounded-3xl border border-slate-700">
+              <div className="md:w-1/2">
+                <div className="inline-flex items-center space-x-2 bg-blue-900/50 text-blue-400 px-3 py-1 rounded-full mb-4 text-sm font-medium">
+                  <BarChart className="h-4 w-4" /> 階段一
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white">企業 AI 流程健檢與盤點</h3>
+                <p className="text-slate-300 mb-6 leading-relaxed">
+                  專業 AI 評估師深入企業，盤點出勤、報銷、客服、行銷等日常耗時工作。找出效率瓶頸，並提供量身定制的 AI 導入藍圖，精準計算投資回報率 (ROI)。
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-slate-300"><CheckCircle className="h-5 w-5 text-blue-500 mr-3" /> 工作耗時分析報告</li>
+                  <li className="flex items-center text-slate-300"><CheckCircle className="h-5 w-5 text-blue-500 mr-3" /> AI 工具適配性評估</li>
+                  <li className="flex items-center text-slate-300"><CheckCircle className="h-5 w-5 text-blue-500 mr-3" /> 企業資安與隱私防護建議</li>
+                </ul>
+              </div>
+              <div className="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="流程分析" className="rounded-2xl shadow-2xl" />
+              </div>
+            </div>
+
+            {/* 服務 2 - 特別強調動畫與影音 */}
+            <div className="flex flex-col md:flex-row-reverse items-center gap-10 bg-gradient-to-br from-blue-900 to-slate-800 p-8 md:p-12 rounded-3xl border border-blue-800/50">
+              <div className="md:w-1/2">
+                <div className="inline-flex items-center space-x-2 bg-blue-800 text-blue-300 px-3 py-1 rounded-full mb-4 text-sm font-medium">
+                  <PlayCircle className="h-4 w-4" /> 明星服務
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white">AI 影音與教材自動化建置</h3>
+                <p className="text-blue-100 mb-6 leading-relaxed">
+                  將枯燥的員工培訓手冊、產品說明書，一鍵轉化為高吸引力的動畫或影片！我們為您建置「文字轉動畫」的標準化作業流程 (SOP)，讓沒有剪輯經驗的員工也能輕鬆產出高質量影音。
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-blue-100"><CheckCircle className="h-5 w-5 text-blue-400 mr-3" /> 腳本自動生成提示詞庫建置</li>
+                  <li className="flex items-center text-blue-100"><CheckCircle className="h-5 w-5 text-blue-400 mr-3" /> AI 繪圖與動畫工具無縫串接</li>
+                  <li className="flex items-center text-blue-100"><CheckCircle className="h-5 w-5 text-blue-400 mr-3" /> 專屬企業風格 (Brand Kit) 模型調教</li>
+                </ul>
+              </div>
+              <div className="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80" alt="影音製作" className="rounded-2xl shadow-2xl opacity-90 hover:opacity-100 transition-opacity" />
+              </div>
+            </div>
+
+            {/* 服務 3 */}
+            <div className="flex flex-col md:flex-row items-center gap-10 bg-slate-800 p-8 md:p-12 rounded-3xl border border-slate-700">
+              <div className="md:w-1/2">
+                <div className="inline-flex items-center space-x-2 bg-blue-900/50 text-blue-400 px-3 py-1 rounded-full mb-4 text-sm font-medium">
+                  <Users className="h-4 w-4" /> 階段三
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white">員工賦能與實戰工作坊</h3>
+                <p className="text-slate-300 mb-6 leading-relaxed">
+                  工具建置完畢後，最重要的是讓員工上手。我們提供客製化的內部培訓，不教理論，只教「明天上班就能用」的實戰技巧，徹底消弭員工對 AI 的抗拒心理。
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-slate-300"><CheckCircle className="h-5 w-5 text-blue-500 mr-3" /> 職位專屬 Prompt (提示詞) 培訓</li>
+                  <li className="flex items-center text-slate-300"><CheckCircle className="h-5 w-5 text-blue-500 mr-3" /> 內部 AI 守則與資安規範制定</li>
+                  <li className="flex items-center text-slate-300"><CheckCircle className="h-5 w-5 text-blue-500 mr-3" /> 長期技術顧問支援與流程迭代</li>
+                </ul>
+              </div>
+              <div className="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="員工培訓" className="rounded-2xl shadow-2xl" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 互動式健檢區塊 */}
+      <section id="assessment" className="py-24 bg-blue-600 relative overflow-hidden">
+        {/* 背景裝飾 */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+          <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+            
+            {assessmentStep < assessmentQuestions.length ? (
+              // 測驗進行中
+              <div>
+                <div className="mb-8">
+                  <span className="text-blue-600 font-bold tracking-wider text-sm">
+                    免費健檢 {assessmentStep + 1} / {assessmentQuestions.length}
+                  </span>
+                  <h2 className="text-3xl font-bold text-slate-900 mt-2">
+                    {assessmentQuestions[assessmentStep].question}
+                  </h2>
+                </div>
+                
+                <div className="space-y-4">
+                  {assessmentQuestions[assessmentStep].options.map((option, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleAnswer(option.value)}
+                      className="w-full text-left p-5 rounded-xl border-2 border-slate-100 hover:border-blue-500 hover:bg-blue-50 transition-all font-medium text-slate-700 hover:text-blue-700 flex justify-between items-center group"
+                    >
+                      {option.label}
+                      <ArrowRight className="h-5 w-5 text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </button>
+                  ))}
+                </div>
+                
+                {/* 進度條 */}
+                <div className="w-full bg-slate-100 h-2 rounded-full mt-10">
+                  <div 
+                    className="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                    style={{ width: `${((assessmentStep) / assessmentQuestions.length) * 100}%` }}
+                  ></div>
+                </div>
+              </div>
+            ) : (
+              // 測驗結果
+              <div className="text-center animate-fade-in-up">
+                <div className="mx-auto w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6">
+                  <TrendingUp className="h-10 w-10" />
+                </div>
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">分析完成！您的企業充滿優化潛力</h2>
+                <div className="bg-slate-50 p-6 rounded-2xl mb-8 text-left border border-slate-200">
+                  <p className="text-slate-700 mb-4 font-medium">根據您的回覆，智動流初步評估：</p>
+                  <ul className="space-y-3">
+                    <li className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
+                      <span>強烈建議先從<strong className="text-blue-700">「內部知識管理與教材動畫化」</strong>著手，這能為您省下最可觀的跨部門溝通成本。</span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle className="h-5 w-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
+                      <span>企業急需建立專屬的<strong className="text-blue-700">工具使用 SOP</strong>，而非讓員工自由摸索。</span>
+                    </li>
+                  </ul>
+                </div>
+                <p className="text-slate-600 mb-8">
+                  想知道具體如何建置嗎？預約 30 分鐘免費線上諮詢，我們將為您展示實際案例與做法。
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                  <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transition-all">
+                    立即預約專屬顧問諮詢
+                  </button>
+                  <button 
+                    onClick={resetAssessment}
+                    className="text-slate-500 hover:text-slate-800 font-medium py-4 px-6"
+                  >
+                    重新測驗
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 頁尾 */}
+      <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+          <div className="col-span-2">
+            <div className="flex items-center space-x-2 mb-4">
+              <Bot className="h-6 w-6 text-blue-500" />
+              <span className="font-bold text-xl text-white">智動流 <span className="text-blue-500">FlowAI</span></span>
+            </div>
+            <p className="mb-4 max-w-sm">專注於企業 AI 流程重建、數位內容生成與員工賦能。讓科技適應您的業務，而不是讓您的業務去遷就科技。</p>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-4">快速連結</h4>
+            <ul className="space-y-2">
+              <li><a href="#features" className="hover:text-blue-400 transition-colors">解決痛點</a></li>
+              <li><a href="#services" className="hover:text-blue-400 transition-colors">核心服務</a></li>
+              <li><a href="#assessment" className="hover:text-blue-400 transition-colors">免費健檢</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-4">聯絡我們</h4>
+            <ul className="space-y-2">
+              <li>contact@flowai-consulting.tw</li>
+              <li>02-XXXX-XXXX</li>
+              <li>台北市信義區信義路 O 段 O 號</li>
+            </ul>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center">
+          <p>© 2024 智動流科技 FlowAI Consulting. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default FlowAIWebsite;
